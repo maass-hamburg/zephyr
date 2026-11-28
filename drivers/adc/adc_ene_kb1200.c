@@ -168,6 +168,8 @@ static int adc_kb1200_channel_setup(const struct device *dev,
 
 static int adc_kb1200_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_kb1200_data *data = dev->data;
 	int error;
 
@@ -182,6 +184,8 @@ static int adc_kb1200_read(const struct device *dev, const struct adc_sequence *
 static int adc_kb1200_read_async(const struct device *dev, const struct adc_sequence *sequence,
 				 struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_kb1200_data *data = dev->data;
 	int error;
 
@@ -226,6 +230,8 @@ static DEVICE_API(adc, adc_kb1200_api) = {
 
 static int adc_kb1200_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_kb1200_config *config = dev->config;
 	struct adc_kb1200_data *data = dev->data;
 	int ret;
