@@ -610,6 +610,8 @@ static void adc_emul_acquisition_thread(void *p1, void *p2, void *p3)
  */
 static int adc_emul_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_emul_config *config = dev->config;
 	struct adc_emul_data *data = dev->data;
 	int chan;
