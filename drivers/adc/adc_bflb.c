@@ -136,6 +136,8 @@ static void adc_bflb_channel_set_channel(const struct device *dev, uint8_t id,
 static int adc_bflb_channel_setup(const struct device *dev,
 				 const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_bflb_config *const cfg = dev->config;
 	struct adc_bflb_data *data = dev->data;
 	uint32_t tmp;
@@ -316,6 +318,8 @@ static int adc_bflb_read_tsen(const struct device *dev, const struct adc_sequenc
 static int adc_bflb_read(const struct device *dev,
 			const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_bflb_data *data = dev->data;
 	const struct adc_bflb_config *const cfg = dev->config;
 	uint32_t tmp;
@@ -622,6 +626,8 @@ static void adc_bflb_init_clock(const struct device *dev)
 
 static int adc_bflb_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_bflb_config *const cfg = dev->config;
 	uint32_t	tmp;
 	int		ret;
