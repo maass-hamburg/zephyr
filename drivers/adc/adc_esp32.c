@@ -105,6 +105,8 @@ static void atten_to_gain(adc_atten_t atten, uint32_t *val_mv)
 
 static int adc_esp32_read(const struct device *dev, const struct adc_sequence *seq)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_esp32_data *data = dev->data;
 
 	uint8_t channel_id = find_lsb_set(seq->channels) - 1;
@@ -226,6 +228,8 @@ static int adc_esp32_read(const struct device *dev, const struct adc_sequence *s
 static int adc_esp32_read_async(const struct device *dev, const struct adc_sequence *sequence,
 				struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	(void)(dev);
 	(void)(sequence);
 	(void)(async);
@@ -236,6 +240,8 @@ static int adc_esp32_read_async(const struct device *dev, const struct adc_seque
 
 static int adc_esp32_channel_setup(const struct device *dev, const struct adc_channel_cfg *cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_esp32_conf *conf = (const struct adc_esp32_conf *)dev->config;
 	struct adc_esp32_data *data = (struct adc_esp32_data *)dev->data;
 	int err;
@@ -365,6 +371,8 @@ static int adc_esp32_channel_setup(const struct device *dev, const struct adc_ch
 
 static int adc_esp32_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_esp32_data *data = (struct adc_esp32_data *)dev->data;
 	const struct adc_esp32_conf *conf = (struct adc_esp32_conf *)dev->config;
 	uint32_t clock_src_hz;
