@@ -227,6 +227,8 @@ static int start_read(const struct device *dev,
 static int adc_nrfx_read(const struct device *dev,
 			 const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int error;
 
 	adc_context_lock(&m_data.ctx, false, NULL);
@@ -242,6 +244,8 @@ static int adc_nrfx_read_async(const struct device *dev,
 			       const struct adc_sequence *sequence,
 			       struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int error;
 
 	adc_context_lock(&m_data.ctx, true, async);
@@ -263,6 +267,8 @@ static void event_handler(const nrfx_adc_evt_t *p_event)
 
 static int init_adc(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const nrfx_adc_config_t config = NRFX_ADC_DEFAULT_CONFIG;
 
 	int result = nrfx_adc_init(&config, event_handler);

@@ -619,6 +619,8 @@ static int start_read(const struct device *dev,
 static int adc_nrfx_read(const struct device *dev,
 			 const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int error;
 
 	error = pm_device_runtime_get(dev);
@@ -643,6 +645,8 @@ static int adc_nrfx_read_async(const struct device *dev,
 			       const struct adc_sequence *sequence,
 			       struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int error;
 
 	adc_context_lock(&m_data.ctx, true, async);
@@ -691,6 +695,8 @@ static int saadc_pm_handler(const struct device *dev, enum pm_device_action acti
 
 static int init_saadc(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int err;
 
 	k_timer_init(&m_data.timer, external_timer_expired_handler, NULL);
