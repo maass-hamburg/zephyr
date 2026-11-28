@@ -134,6 +134,8 @@ static void adc_context_update_buffer_pointer(struct adc_context *ctx,
 static int adc_xec_channel_setup(const struct device *dev,
 				 const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_xec_config *const cfg = dev->config;
 	struct adc_xec_regs * const regs = cfg->regs;
 	uint32_t areg;
@@ -248,6 +250,8 @@ static int adc_xec_start_read(const struct device *dev,
 static int adc_xec_read(const struct device *dev,
 			const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_xec_data * const data = dev->data;
 	int error;
 
@@ -263,6 +267,8 @@ static int adc_xec_read_async(const struct device *dev,
 			      const struct adc_sequence *sequence,
 			      struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_xec_data * const data = dev->data;
 	int error;
 
@@ -323,6 +329,8 @@ static inline void adc_xec_girq_dis(uint8_t girq_idx, uint8_t girq_posn)
 
 static void adc_xec_single_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_xec_config *const cfg = dev->config;
 	struct adc_xec_regs * const regs = cfg->regs;
 	struct adc_xec_data * const data = dev->data;
@@ -397,6 +405,8 @@ static DEVICE_API(adc, adc_xec_api) = {
 
 static int adc_xec_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_xec_config *const cfg = dev->config;
 	struct adc_xec_regs * const regs = cfg->regs;
 	struct adc_xec_data * const data = dev->data;

@@ -75,6 +75,8 @@ static int mcp3221_start_read(const struct device *dev, const struct adc_sequenc
 static int mcp3221_read_async(const struct device *dev, const struct adc_sequence *sequence,
 			      struct k_poll_signal *async)
 {
+	DEVICE_DT_ASSUME_ANY(dev, microchip_mcp3221);
+
 	struct mcp3221_data *data = dev->data;
 	int err;
 
@@ -87,6 +89,8 @@ static int mcp3221_read_async(const struct device *dev, const struct adc_sequenc
 
 static int mcp3221_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_ASSUME_ANY(dev, microchip_mcp3221);
+
 	return mcp3221_read_async(dev, sequence, NULL);
 }
 

@@ -1048,6 +1048,8 @@ static void adc_context_start_sampling(struct adc_context *ctx)
 static int adc_mcp356xr_channel_setup(const struct device *dev,
 				      const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int err = 0;
 	struct channel_registers registers;
 
@@ -1093,6 +1095,8 @@ static int adc_mcp356xr_channel_setup(const struct device *dev,
 
 static int adc_mcp356xr_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_mcp356xr_data *data = dev->data;
 
 	int err = 0;
@@ -1108,6 +1112,8 @@ static int adc_mcp356xr_read(const struct device *dev, const struct adc_sequence
 static int adc_mcp356xr_read_async(const struct device *dev, const struct adc_sequence *sequence,
 				   struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_mcp356xr_data *data = dev->data;
 
 	int err = 0;
@@ -1157,6 +1163,8 @@ static void adc_mcp356xr_acquisition_thread(void *p1, void *p2, void *p3)
 
 static int adc_mcp356xr_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_mcp356xr_config *config = dev->config;
 	struct adc_mcp356xr_data *data = dev->data;
 
