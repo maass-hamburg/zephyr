@@ -39,6 +39,8 @@ struct adc_ameba_data {
 
 static int adc_ameba_read(const struct device *dev, const struct adc_sequence *seq)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_ameba_data *data = dev->data;
 	int reading, cal;
 	uint8_t channel_id;
@@ -108,6 +110,8 @@ static int adc_ameba_read(const struct device *dev, const struct adc_sequence *s
 
 static int adc_ameba_channel_setup(const struct device *dev, const struct adc_channel_cfg *cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_ameba_config *conf = dev->config;
 
 	if (cfg->channel_id >= conf->channel_count) {

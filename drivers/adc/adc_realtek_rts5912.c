@@ -215,6 +215,8 @@ static void rts5912_adc_get_sample(const struct device *dev)
 
 static void adc_rts5912_single_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_rts5912_config *const cfg = dev->config;
 	volatile struct adc_regs *regs = cfg->regs;
 	struct adc_rts5912_data *const data = dev->data;
@@ -234,6 +236,8 @@ static void adc_rts5912_single_isr(const struct device *dev)
 
 static int adc_rts5912_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_rts5912_config *const cfg = dev->config;
 	struct adc_rts5912_data *const data = dev->data;
 	volatile struct adc_regs *regs = cfg->regs;

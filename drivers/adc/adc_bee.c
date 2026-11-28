@@ -151,6 +151,8 @@ static int adc_bee_start_read(const struct device *dev, const struct adc_sequenc
 
 static int adc_bee_read(const struct device *dev, const struct adc_sequence *seq)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_bee_data *data = dev->data;
 	int error;
 
@@ -165,6 +167,8 @@ static int adc_bee_read(const struct device *dev, const struct adc_sequence *seq
 static int adc_bee_read_async(const struct device *dev, const struct adc_sequence *sequence,
 			      struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_bee_data *data = dev->data;
 	int error;
 
@@ -178,6 +182,8 @@ static int adc_bee_read_async(const struct device *dev, const struct adc_sequenc
 
 static int adc_bee_channel_setup(const struct device *dev, const struct adc_channel_cfg *chan_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_bee_data *data = dev->data;
 	const struct adc_bee_config *cfg = dev->config;
 
@@ -242,6 +248,8 @@ static void adc_context_update_buffer_pointer(struct adc_context *ctx, bool repe
 
 static void adc_bee_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_bee_data *data = dev->data;
 	const struct adc_bee_config *cfg = dev->config;
 	ADC_TypeDef *adc = (ADC_TypeDef *)cfg->reg;
@@ -311,6 +319,8 @@ static DEVICE_API(adc, adc_bee_driver_api) = {
 
 static int adc_bee_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_bee_data *data = dev->data;
 	const struct adc_bee_config *cfg = dev->config;
 	ADC_TypeDef *adc = (ADC_TypeDef *)cfg->reg;
