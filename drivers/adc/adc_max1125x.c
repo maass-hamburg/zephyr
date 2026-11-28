@@ -506,6 +506,8 @@ static int max1125x_self_calibration(const struct device *dev)
 static int max1125x_channel_setup(const struct device *dev,
 				  const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_ASSUME_ANY(dev, maxim_max11253, maxim_max11254);
+
 	const struct max1125x_config *max_config = dev->config;
 	uint8_t seq_register = 0;
 	uint8_t ctrl2_register = 0;
@@ -668,6 +670,8 @@ static int max1125x_adc_start_read(const struct device *dev, const struct adc_se
 static int max1125x_adc_read_async(const struct device *dev, const struct adc_sequence *sequence,
 				   struct k_poll_signal *async)
 {
+	DEVICE_DT_ASSUME_ANY(dev, maxim_max11253, maxim_max11254);
+
 	int rc;
 	struct max1125x_data *data = dev->data;
 
@@ -695,6 +699,8 @@ static int max1125x_adc_perform_read(const struct device *dev)
 
 static int max1125x_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_ASSUME_ANY(dev, maxim_max11253, maxim_max11254);
+
 	return max1125x_adc_read_async(dev, sequence, NULL);
 }
 

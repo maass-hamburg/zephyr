@@ -335,6 +335,8 @@ static int adc_max2253x_start_read(const struct device *dev, const struct adc_se
 static int adc_max2253x_read_async(const struct device *dev, const struct adc_sequence *sequence,
 				   struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct max2253x_data *data = dev->data;
 	int ret;
 
@@ -347,12 +349,16 @@ static int adc_max2253x_read_async(const struct device *dev, const struct adc_se
 
 static int adc_max2253x_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	return adc_max2253x_read_async(dev, sequence, NULL);
 }
 
 #ifdef CONFIG_ADC_MAX2253X_STREAM
 void adc_max2253x_submit_stream(const struct device *dev, struct rtio_iodev_sqe *iodev_sqe)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct max2253x_config *config = dev->config;
 	struct max2253x_data *data = (struct max2253x_data *)dev->data;
 	int ret;
@@ -610,6 +616,8 @@ static int max2253x_configure_irq(const struct device *dev)
 
 static int max2253x_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct max2253x_config *config = dev->config;
 	struct max2253x_data *data = dev->data;
 	int ret;

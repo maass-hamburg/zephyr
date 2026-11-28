@@ -78,6 +78,10 @@ static int max11102_17_switch_channel(const struct device *dev)
 static int max11102_17_channel_setup(const struct device *dev,
 				     const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_ASSUME_ANY(dev, maxim_max11102, maxim_max11103, maxim_max11105, maxim_max11106,
+			     maxim_max11110, maxim_max11111, maxim_max11115, maxim_max11116,
+			     maxim_max11117);
+
 	const struct max11102_17_config *config = dev->config;
 
 	LOG_DBG("read from ADC channel %i", channel_cfg->channel_id);
@@ -274,6 +278,10 @@ static int max11102_17_adc_perform_read(const struct device *dev)
 static int max11102_17_adc_read_async(const struct device *dev, const struct adc_sequence *sequence,
 				      struct k_poll_signal *async)
 {
+	DEVICE_DT_ASSUME_ANY(dev, maxim_max11102, maxim_max11103, maxim_max11105, maxim_max11106,
+			     maxim_max11110, maxim_max11111, maxim_max11115, maxim_max11116,
+			     maxim_max11117);
+
 	int result;
 	struct max11102_17_data *data = dev->data;
 
@@ -286,6 +294,10 @@ static int max11102_17_adc_read_async(const struct device *dev, const struct adc
 
 static int max11102_17_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_ASSUME_ANY(dev, maxim_max11102, maxim_max11103, maxim_max11105, maxim_max11106,
+			     maxim_max11110, maxim_max11111, maxim_max11115, maxim_max11116,
+			     maxim_max11117);
+
 	int result;
 	struct max11102_17_data *data = dev->data;
 
@@ -299,6 +311,10 @@ static int max11102_17_read(const struct device *dev, const struct adc_sequence 
 #else
 static int max11102_17_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_ASSUME_ANY(dev, maxim_max11102, maxim_max11103, maxim_max11105, maxim_max11106,
+			     maxim_max11110, maxim_max11111, maxim_max11115, maxim_max11116,
+			     maxim_max11117);
+
 	int result;
 	struct max11102_17_data *data = dev->data;
 
@@ -329,6 +345,10 @@ static void max11102_17_acquisition_thread(void *p1, void *p2, void *p3)
 
 static int max11102_17_init(const struct device *dev)
 {
+	DEVICE_DT_ASSUME_ANY(dev, maxim_max11102, maxim_max11103, maxim_max11105, maxim_max11106,
+			     maxim_max11110, maxim_max11111, maxim_max11115, maxim_max11116,
+			     maxim_max11117);
+
 	int result;
 	const struct max11102_17_config *config = dev->config;
 	struct max11102_17_data *data = dev->data;
