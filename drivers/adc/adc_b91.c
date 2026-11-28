@@ -258,6 +258,8 @@ static void adc_b91_acquisition_thread(void *p1, void *p2, void *p3)
 /* ADC Driver initialization */
 static int adc_b91_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct b91_adc_data *data = dev->data;
 
 	k_sem_init(&data->acq_sem, 0, 1);
@@ -278,6 +280,8 @@ static int adc_b91_init(const struct device *dev)
 static int adc_b91_channel_setup(const struct device *dev,
 				 const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	adc_ref_vol_e vref_internal_mv;
 	adc_sample_freq_e sample_freq;
 	adc_pre_scale_e pre_scale;
@@ -414,6 +418,8 @@ static int adc_b91_channel_setup(const struct device *dev,
 static int adc_b91_read(const struct device *dev,
 			const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int status;
 	struct b91_adc_data *data = dev->data;
 
@@ -430,6 +436,8 @@ static int adc_b91_read_async(const struct device *dev,
 			      const struct adc_sequence *sequence,
 			      struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int status;
 	struct b91_adc_data *data = dev->data;
 
