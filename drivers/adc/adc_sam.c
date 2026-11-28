@@ -55,6 +55,8 @@ struct adc_sam_data {
 static int adc_sam_channel_setup(const struct device *dev,
 				 const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_sam_config *const cfg = dev->config;
 	Adc *const adc = cfg->regs;
 
@@ -235,6 +237,8 @@ static int start_read(const struct device *dev,
 static int adc_sam_read(const struct device *dev,
 			const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_sam_data *data = dev->data;
 	int error;
 
@@ -247,6 +251,8 @@ static int adc_sam_read(const struct device *dev,
 
 static void adc_sam_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_sam_config *const cfg = dev->config;
 	struct adc_sam_data *data = dev->data;
 	Adc *const adc = cfg->regs;
@@ -270,6 +276,8 @@ static void adc_sam_isr(const struct device *dev)
 
 static int adc_sam_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_sam_config *const cfg = dev->config;
 	struct adc_sam_data *data = dev->data;
 	Adc *const adc = cfg->regs;
@@ -355,6 +363,8 @@ static int adc_sam_read_async(const struct device *dev,
 			      const struct adc_sequence *sequence,
 			      struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_sam_data *data = dev->data;
 	int error;
 
