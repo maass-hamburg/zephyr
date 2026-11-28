@@ -241,6 +241,8 @@ static int adc_gd32_configure_sampt(const struct adc_gd32_config *cfg,
 static int adc_gd32_channel_setup(const struct device *dev,
 				  const struct adc_channel_cfg *chan_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_gd32_config *cfg = dev->config;
 
 	if (chan_cfg->gain != ADC_GAIN_1) {
@@ -330,6 +332,8 @@ static int adc_gd32_start_read(const struct device *dev,
 static int adc_gd32_read(const struct device *dev,
 			 const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_gd32_data *data = dev->data;
 	int error;
 
@@ -345,6 +349,8 @@ static int adc_gd32_read_async(const struct device *dev,
 			       const struct adc_sequence *sequence,
 			       struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_gd32_data *data = dev->data;
 	int error;
 
@@ -366,6 +372,8 @@ static DEVICE_API(adc, adc_gd32_driver_api) = {
 
 static int adc_gd32_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_gd32_data *data = dev->data;
 	const struct adc_gd32_config *cfg = dev->config;
 	int ret;
