@@ -496,6 +496,8 @@ static int start_read(const struct device *dev, const struct adc_sequence *seque
  */
 static void ifx_hppass_sar_adc_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct ifx_hppass_sar_adc_config *cfg = dev->config;
 	mem_addr_t ctrl_base = cfg->ctrl_base;
 #if defined(CONFIG_ADC_ASYNC)

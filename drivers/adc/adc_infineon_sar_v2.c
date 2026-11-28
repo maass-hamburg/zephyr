@@ -46,6 +46,8 @@ struct ifx_cat1_sar_data {
 
 static void ifx_cat1_sar_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct ifx_cat1_sar_config *config = dev->config;
 	struct ifx_cat1_sar_data *data = dev->data;
 	uint32_t channels = data->ctx.sequence.channels;
@@ -172,6 +174,8 @@ static int ifx_cat1_sar_sample_time(const struct device *dev,
 static int ifx_cat1_sar_channel_setup(const struct device *dev,
 				      const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct ifx_cat1_sar_config *config = dev->config;
 	struct ifx_cat1_sar_data *data = dev->data;
 	cy_stc_sar2_channel_config_t cy_ch_cfg = {0};
@@ -284,6 +288,8 @@ static int ifx_cat1_sar_read_internal(const struct device *dev,
 static int ifx_cat1_sar_read(const struct device *dev,
 			     const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct ifx_cat1_sar_data *data = dev->data;
 	int ret;
 
@@ -299,6 +305,8 @@ static int ifx_cat1_sar_read_async(const struct device *dev,
 				   const struct adc_sequence *sequence,
 				   struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct ifx_cat1_sar_data *data = dev->data;
 	int ret;
 

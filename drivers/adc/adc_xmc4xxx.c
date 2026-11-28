@@ -67,6 +67,8 @@ static void adc_context_update_buffer_pointer(struct adc_context *ctx,
 
 static void adc_xmc4xxx_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_xmc4xxx_data *data = dev->data;
 	const struct adc_xmc4xxx_cfg *config = dev->config;
 	XMC_VADC_GROUP_t *adc_group = config->base;
@@ -163,6 +165,8 @@ static int start_read(const struct device *dev,
 static int adc_xmc4xxx_read(const struct device *dev,
 			  const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int ret;
 	struct adc_xmc4xxx_data *data = dev->data;
 
@@ -177,6 +181,8 @@ static int adc_xmc4xxx_read_async(const struct device *dev,
 			       const struct adc_sequence *sequence,
 			       struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int ret;
 	struct adc_xmc4xxx_data *data = dev->data;
 
@@ -191,6 +197,8 @@ static int adc_xmc4xxx_read_async(const struct device *dev,
 static int adc_xmc4xxx_channel_setup(const struct device *dev,
 				   const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_xmc4xxx_cfg *config = dev->config;
 	VADC_G_TypeDef *adc_group = config->base;
 	uint32_t ch_num = channel_cfg->channel_id;
@@ -245,6 +253,8 @@ static int adc_xmc4xxx_channel_setup(const struct device *dev,
 
 static int adc_xmc4xxx_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_xmc4xxx_data *data = dev->data;
 	const struct adc_xmc4xxx_cfg *config = dev->config;
 	VADC_G_TypeDef *adc_group = config->base;

@@ -1009,6 +1009,8 @@ static int ifx_sar_read_async(const struct device *dev, const struct adc_sequenc
 
 static void ifx_sar_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct ifx_sar_data *data = dev->data;
 	const struct ifx_sar_config *cfg = dev->config;
 	uint32_t intr;
@@ -1071,6 +1073,8 @@ static void ifx_sar_isr(const struct device *dev)
 /* ADC device driver initialization function */
 static int ifx_sar_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct ifx_sar_data *data = dev->data;
 	const struct ifx_sar_config *cfg = dev->config;
 	cy_en_sar_status_t sar_status;

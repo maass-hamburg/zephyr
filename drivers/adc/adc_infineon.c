@@ -142,6 +142,8 @@ static void adc_context_update_buffer_pointer(struct adc_context *ctx,
 static int ifx_cat1_adc_channel_setup(const struct device *dev,
 				      const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct ifx_cat1_adc_data *data = dev->data;
 	cy_rslt_t result;
 
@@ -262,6 +264,8 @@ static int start_read(const struct device *dev,
 static int ifx_cat1_adc_read(const struct device *dev,
 			     const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int ret;
 	struct ifx_cat1_adc_data *data = dev->data;
 
@@ -276,6 +280,8 @@ static int ifx_cat1_adc_read_async(const struct device *dev,
 				   const struct adc_sequence *sequence,
 				   struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int ret;
 	struct ifx_cat1_adc_data *data = dev->data;
 
@@ -289,6 +295,8 @@ static int ifx_cat1_adc_read_async(const struct device *dev,
 
 static int ifx_cat1_adc_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct ifx_cat1_adc_data *data = dev->data;
 	const struct ifx_cat1_adc_config *config = dev->config;
 	cy_rslt_t result;
