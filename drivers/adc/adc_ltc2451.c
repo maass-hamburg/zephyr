@@ -60,6 +60,8 @@ static int ltc2451_set_conversion_speed(const struct device *dev, uint8_t conver
 static int ltc2451_read_latest_conversion(const struct device *dev,
 					  const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct ltc2451_config *config = dev->config;
 	uint8_t rd_buf[2];
 	uint16_t *value_buf;
@@ -77,6 +79,8 @@ static int ltc2451_read_latest_conversion(const struct device *dev,
 
 static int ltc2451_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct ltc2451_config *config = dev->config;
 
 	if (!device_is_ready(config->i2c.bus)) {
