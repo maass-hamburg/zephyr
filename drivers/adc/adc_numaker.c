@@ -52,6 +52,8 @@ struct adc_numaker_data {
 static int adc_numaker_channel_setup(const struct device *dev,
 				     const struct adc_channel_cfg *chan_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_numaker_config *cfg = dev->config;
 	struct adc_numaker_data *data = dev->data;
 
@@ -112,6 +114,8 @@ static int m_adc_numaker_validate_buffer_size(const struct device *dev,
 
 static void adc_numaker_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_numaker_config *cfg = dev->config;
 	EADC_T *eadc = cfg->eadc_base;
 	struct adc_numaker_data *const data = dev->data;
@@ -275,6 +279,8 @@ static int m_adc_numaker_start_read(const struct device *dev,
 static int adc_numaker_read(const struct device *dev,
 			    const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_numaker_data *data = dev->data;
 	int err;
 
@@ -290,6 +296,8 @@ static int adc_numaker_read_async(const struct device *dev,
 				  const struct adc_sequence *sequence,
 				  struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_numaker_data *data = dev->data;
 	int err;
 
@@ -311,6 +319,8 @@ static DEVICE_API(adc, adc_numaker_driver_api) = {
 
 static int adc_numaker_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_numaker_config *cfg = dev->config;
 	struct adc_numaker_data *data = dev->data;
 	int err;
