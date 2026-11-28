@@ -1028,6 +1028,8 @@ static void renesas_ra_adc_callback(adc_callback_args_t *p_args);
 
 static int adc_ra_adc_b_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_ra_adc_b_config *config = dev->config;
 	struct adc_ra_adc_b_data *data = dev->data;
 	adc_b_extended_cfg_t *extend;

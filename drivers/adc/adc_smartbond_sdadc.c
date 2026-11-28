@@ -238,6 +238,8 @@ static int start_read(const struct device *dev,
 
 static void sdadc_smartbond_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct sdadc_smartbond_data *data = dev->data;
 	int current_channel = u32_count_trailing_zeros(data->channel_read_mask);
 
@@ -262,6 +264,8 @@ static void sdadc_smartbond_isr(const struct device *dev)
 static int sdadc_smartbond_read(const struct device *dev,
 				const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int error;
 	struct sdadc_smartbond_data *data = dev->data;
 
@@ -279,6 +283,8 @@ static int sdadc_smartbond_read_async(const struct device *dev,
 				      const struct adc_sequence *sequence,
 				      struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct sdadc_smartbond_data *data = dev->data;
 	int error;
 
@@ -368,6 +374,8 @@ static int sdadc_smartbond_pm_action(const struct device *dev,
 
 static int sdadc_smartbond_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int ret;
 	struct sdadc_smartbond_data *data = dev->data;
 

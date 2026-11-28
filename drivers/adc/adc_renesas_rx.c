@@ -141,6 +141,8 @@ static int adc_rx_channel_setup(const struct device *dev, const struct adc_chann
 
 static void adc_rx_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_rx_data *data = dev->data;
 	adc_err_t err;
 	adc_reg_t channel_id = 0;
@@ -309,6 +311,8 @@ static void adc_context_update_buffer_pointer(struct adc_context *ctx, bool repe
 
 static int adc_rx_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_rx_config *config = dev->config;
 	struct adc_rx_data *data = dev->data;
 	adc_err_t err;

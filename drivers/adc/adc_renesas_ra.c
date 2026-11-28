@@ -339,6 +339,8 @@ static void adc_context_update_buffer_pointer(struct adc_context *ctx, bool repe
 
 static int adc_ra_init(const struct device *dev)
 {
+	DEVICE_DT_ASSUME_ANY(dev, renesas_ra_adc12, renesas_ra_adc16);
+
 	const struct adc_ra_config *config = dev->config;
 	struct adc_ra_data *data = dev->data;
 	int ret;
