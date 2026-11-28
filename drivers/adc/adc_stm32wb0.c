@@ -925,6 +925,8 @@ static void adc_context_on_complete(struct adc_context *ctx, int status)
 int adc_stm32wb0_channel_setup(const struct device *dev,
 				const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	CHECKIF(dev == NULL) { return -ENODEV; }
 	CHECKIF(channel_cfg == NULL) { return -EINVAL; }
 	const bool is_diff_channel =
@@ -1002,6 +1004,8 @@ unlock_and_return:
 int adc_stm32wb0_read(const struct device *dev,
 			const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	CHECKIF(dev == NULL) { return -ENODEV; }
 	struct adc_stm32wb0_data *data = dev->data;
 	int err;
@@ -1028,6 +1032,8 @@ int adc_stm32wb0_read(const struct device *dev,
 int adc_stm32wb0_read_async(const struct device *dev,
 	const struct adc_sequence *sequence, struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	CHECKIF(dev == NULL) { return -ENODEV; }
 	struct adc_stm32wb0_data *data = dev->data;
 	int err;
