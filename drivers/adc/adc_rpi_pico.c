@@ -208,6 +208,8 @@ static int adc_rpi_start_read(const struct device *dev,
  */
 static void adc_rpi_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_rpi_data *data = dev->data;
 	uint16_t result;
 	uint8_t ainsel;
@@ -299,6 +301,8 @@ static void adc_context_update_buffer_pointer(struct adc_context *ctx,
  */
 static int adc_rpi_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_rpi_config *config = dev->config;
 	struct adc_rpi_data *data = dev->data;
 	int ret;
