@@ -155,6 +155,8 @@ static void adc_ambiq_disable(const struct device *dev)
 
 static void adc_ambiq_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_ambiq_data *data = dev->data;
 	uint32_t ui32IntMask;
 	uint32_t ui32NumSamples;
@@ -423,6 +425,8 @@ static void adc_context_start_sampling(struct adc_context *ctx)
 
 static int adc_ambiq_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_ambiq_data *data = dev->data;
 	const struct adc_ambiq_config *cfg = dev->config;
 
