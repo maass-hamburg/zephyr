@@ -175,6 +175,9 @@ static void adc_context_update_buffer_pointer(struct adc_context *ctx, bool repe
 static void adc_gecko_isr(void *arg)
 {
 	const struct device *dev = (const struct device *)arg;
+
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_gecko_config *config = dev->config;
 	struct adc_gecko_data *data = dev->data;
 	ADC_TypeDef *adc_base = config->base;
@@ -208,6 +211,8 @@ static void adc_gecko_isr(void *arg)
 static int adc_gecko_read(const struct device *dev,
 			  const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_gecko_data *data = dev->data;
 	int error;
 
@@ -221,6 +226,8 @@ static int adc_gecko_read(const struct device *dev,
 static int adc_gecko_channel_setup(const struct device *dev,
 				const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_gecko_data *data = dev->data;
 	struct adc_gecko_channel_config *channel_config = NULL;
 
@@ -264,6 +271,8 @@ static int adc_gecko_channel_setup(const struct device *dev,
 
 static int adc_gecko_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_gecko_config *config = dev->config;
 	struct adc_gecko_data *data = dev->data;
 

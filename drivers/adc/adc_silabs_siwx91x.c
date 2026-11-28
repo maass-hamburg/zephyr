@@ -290,6 +290,8 @@ static int adc_siwx91x_pm_action(const struct device *dev, enum pm_device_action
 
 static int adc_siwx91x_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_siwx91x_config *cfg = dev->config;
 	struct adc_siwx91x_data *data = dev->data;
 
@@ -363,6 +365,8 @@ static void adc_context_update_buffer_pointer(struct adc_context *ctx, bool repe
 
 static void adc_siwx91x_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_siwx91x_config *cfg = dev->config;
 	struct adc_siwx91x_data *data = dev->data;
 	uint32_t intr_status;

@@ -617,6 +617,9 @@ static void adc_context_update_buffer_pointer(struct adc_context *ctx, bool repe
 static void iadc_isr(void *arg)
 {
 	const struct device *dev = (const struct device *)arg;
+
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct iadc_config *config = dev->config;
 	struct iadc_data *data = dev->data;
 	IADC_TypeDef *iadc = config->base;
@@ -661,6 +664,8 @@ static void iadc_isr(void *arg)
 
 static int iadc_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct iadc_data *data = dev->data;
 	int error;
 
@@ -675,6 +680,8 @@ static int iadc_read(const struct device *dev, const struct adc_sequence *sequen
 static int iadc_read_async(const struct device *dev, const struct adc_sequence *sequence,
 			   struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct iadc_data *data = dev->data;
 	int error;
 
@@ -688,6 +695,8 @@ static int iadc_read_async(const struct device *dev, const struct adc_sequence *
 
 static int iadc_channel_setup(const struct device *dev, const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct iadc_data *data = dev->data;
 	struct iadc_chan_conf *chan_conf = NULL;
 

@@ -547,6 +547,9 @@ static void adc_context_update_buffer_pointer(struct adc_context *ctx, bool repe
 static void silabs_adc_isr(void *arg)
 {
 	const struct device *dev = (const struct device *)arg;
+
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_config *config = dev->config;
 	struct silabs_adc_data *data = dev->data;
 	uint8_t *sample_ptr = data->buffer;
@@ -596,6 +599,8 @@ static void silabs_adc_isr(void *arg)
 
 static int silabs_adc_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct silabs_adc_data *data = dev->data;
 	int error;
 
@@ -610,6 +615,8 @@ static int silabs_adc_read(const struct device *dev, const struct adc_sequence *
 static int silabs_adc_read_async(const struct device *dev, const struct adc_sequence *sequence,
 				 struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct silabs_adc_data *data = dev->data;
 	int error;
 
@@ -665,6 +672,8 @@ static int silabs_adc_acquisition_time_to_cycles(const struct device *dev,
 static int silabs_adc_channel_setup(const struct device *dev,
 				    const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct silabs_adc_data *data = dev->data;
 	struct adc_chan_conf *chan_conf = NULL;
 	int ret;
@@ -740,6 +749,8 @@ static int silabs_adc_channel_setup(const struct device *dev,
 
 static int silabs_adc_ref_get(const struct device *dev, enum adc_reference ref, uint16_t *vref_mv)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_config *config = dev->config;
 
 	switch (ref) {
