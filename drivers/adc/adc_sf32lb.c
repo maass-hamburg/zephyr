@@ -53,6 +53,8 @@ struct adc_sf32lb_config {
 
 static void adc_sf32lb_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_sf32lb_config *config = dev->config;
 	struct adc_sf32lb_data *data = dev->data;
 	uint16_t channel;
@@ -85,6 +87,8 @@ static void adc_sf32lb_isr(const struct device *dev)
 static int adc_sf32lb_channel_setup(const struct device *dev,
 				    const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_sf32lb_config *config = dev->config;
 	uint8_t channel_id;
 	uint32_t adc_slot = 0;
@@ -193,6 +197,8 @@ static int start_read(const struct device *dev, const struct adc_sequence *seque
 
 static int adc_sf32lb_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_sf32lb_data *data = dev->data;
 	int error;
 
@@ -222,6 +228,8 @@ static int adc_sf32lb_read(const struct device *dev, const struct adc_sequence *
 static int adc_sf32lb_read_async(const struct device *dev, const struct adc_sequence *sequence,
 				 struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_sf32lb_data *data = dev->data;
 	int error;
 
@@ -259,6 +267,8 @@ static DEVICE_API(adc, adc_sf32lb_driver_api) = {
 
 static int adc_sf32lb_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_sf32lb_config *config = dev->config;
 	struct adc_sf32lb_data *data = dev->data;
 	int ret;
