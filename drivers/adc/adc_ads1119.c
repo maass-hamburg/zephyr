@@ -210,6 +210,8 @@ static int ads1119_read_sample(const struct device *dev, uint16_t *buff)
 static int ads1119_channel_setup(const struct device *dev,
 				 const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct ads1119_data *data = dev->data;
 	uint8_t config = 0;
 	int dr = 0;
@@ -392,6 +394,8 @@ static int ads1119_adc_read_async(const struct device *dev,
 				  const struct adc_sequence *sequence,
 				  struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int rc;
 	struct ads1119_data *data = dev->data;
 
@@ -404,6 +408,8 @@ static int ads1119_adc_read_async(const struct device *dev,
 static int ads1119_read(const struct device *dev,
 			const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int rc;
 	struct ads1119_data *data = dev->data;
 
@@ -417,6 +423,8 @@ static int ads1119_read(const struct device *dev,
 static int ads1119_read(const struct device *dev,
 			const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int rc;
 	struct ads1119_data *data = dev->data;
 
@@ -447,6 +455,8 @@ static void ads1119_acquisition_thread(void *p1, void *p2, void *p3)
 
 static int ads1119_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int rc;
 	uint8_t status;
 	const struct ads1119_config *config = dev->config;

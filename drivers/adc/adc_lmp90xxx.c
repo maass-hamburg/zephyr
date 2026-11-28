@@ -377,6 +377,9 @@ static inline int lmp90xxx_acq_time_to_odr(uint16_t acq_time)
 static int lmp90xxx_adc_channel_setup(const struct device *dev,
 				      const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_lmp90077, ti_lmp90078, ti_lmp90079, ti_lmp90080, ti_lmp90097,
+			     ti_lmp90098, ti_lmp90099, ti_lmp90100);
+
 	struct lmp90xxx_data *data = dev->data;
 	uint8_t chx_inputcn = LMP90XXX_BURNOUT_EN(0); /* No burnout currents */
 	uint8_t chx_config = LMP90XXX_BUF_EN(0);      /* No buffer */
@@ -526,6 +529,9 @@ static int lmp90xxx_adc_read_async(const struct device *dev,
 				   const struct adc_sequence *sequence,
 				   struct k_poll_signal *async)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_lmp90077, ti_lmp90078, ti_lmp90079, ti_lmp90080, ti_lmp90097,
+			     ti_lmp90098, ti_lmp90099, ti_lmp90100);
+
 	struct lmp90xxx_data *data = dev->data;
 	int err;
 
@@ -539,6 +545,9 @@ static int lmp90xxx_adc_read_async(const struct device *dev,
 static int lmp90xxx_adc_read(const struct device *dev,
 			     const struct adc_sequence *sequence)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_lmp90077, ti_lmp90078, ti_lmp90079, ti_lmp90080, ti_lmp90097,
+			     ti_lmp90098, ti_lmp90099, ti_lmp90100);
+
 	return lmp90xxx_adc_read_async(dev, sequence, NULL);
 }
 

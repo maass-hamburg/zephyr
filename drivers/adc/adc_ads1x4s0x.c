@@ -614,6 +614,8 @@ static int ads1x4s0x_send_command(const struct device *dev, enum ads1x4s0x_comma
 static int ads1x4s0x_channel_setup(const struct device *dev,
 				   const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads114s06, ti_ads114s08, ti_ads124s06, ti_ads124s08);
+
 	const struct ads1x4s0x_config *config = dev->config;
 	uint8_t input_mux = 0;
 	uint8_t reference_control = 0;
@@ -1152,6 +1154,8 @@ static int ads1x4s0x_adc_perform_read(const struct device *dev)
 static int ads1x4s0x_adc_read_async(const struct device *dev, const struct adc_sequence *sequence,
 				    struct k_poll_signal *async)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads114s06, ti_ads114s08, ti_ads124s06, ti_ads124s08);
+
 	int result;
 	struct ads1x4s0x_data *data = dev->data;
 
@@ -1164,6 +1168,8 @@ static int ads1x4s0x_adc_read_async(const struct device *dev, const struct adc_s
 
 static int ads1x4s0x_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads114s06, ti_ads114s08, ti_ads124s06, ti_ads124s08);
+
 	int result;
 	struct ads1x4s0x_data *data = dev->data;
 
@@ -1177,6 +1183,8 @@ static int ads1x4s0x_read(const struct device *dev, const struct adc_sequence *s
 #else
 static int ads1x4s0x_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads114s06, ti_ads114s08, ti_ads124s06, ti_ads124s08);
+
 	int result;
 	struct ads1x4s0x_data *data = dev->data;
 
@@ -1424,6 +1432,8 @@ int ads1x4s0x_gpio_port_toggle_bits(const struct device *dev, gpio_port_pins_t p
 
 static int ads1x4s0x_init(const struct device *dev)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads114s06, ti_ads114s08, ti_ads124s06, ti_ads124s08);
+
 	uint8_t status = 0;
 	uint8_t reference_control = 0;
 	uint8_t reference_control_read;

@@ -176,6 +176,9 @@ static int adcxx1c_perform_read(const struct device *dev)
 
 static int adcxx1c_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_adc081c021, ti_adc081c027, ti_adc101c021, ti_adc101c027,
+			     ti_adc121c021, ti_adc121c027);
+
 	struct adcxx1c_data *data = dev->data;
 	int err;
 
@@ -214,6 +217,9 @@ static DEVICE_API(adc, adcxx1c_api) = {
 
 static int adcxx1c_init(const struct device *dev)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_adc081c021, ti_adc081c027, ti_adc101c021, ti_adc101c027,
+			     ti_adc121c021, ti_adc121c027);
+
 	const struct adcxx1c_config *config = dev->config;
 	struct adcxx1c_data *data = dev->data;
 

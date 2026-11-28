@@ -548,6 +548,8 @@ static int ads1220_adc_config_gain(uint8_t gain, uint8_t *gain_config)
 static int ads1220_channel_setup(const struct device *dev,
 				 const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct ads1220_config *config = dev->config;
 	uint8_t config0 = 0, config1 = 0, config2 = 0;
 	int ret;
@@ -796,6 +798,8 @@ static int ads1220_adc_perform_read(const struct device *dev)
 
 static int ads1220_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct ads1220_data *data = dev->data;
 	int ret;
 
@@ -833,6 +837,8 @@ static int ads1220_reset(const struct device *dev)
 
 static int ads1220_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct ads1220_config *config = dev->config;
 	struct ads1220_data *data = dev->data;
 	int ret;

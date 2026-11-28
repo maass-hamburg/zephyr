@@ -81,6 +81,8 @@ static void start_next_channel(const struct device *dev)
 
 static void adc_msp432p4xx_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_msp432p4xx_data *data = dev->data;
 	const struct adc_msp432p4xx_cfg *cfg = dev->config;
 	ADC14_Type *adc = cfg->base;
@@ -141,6 +143,8 @@ static int adc_msp432p4xx_channel_setup(
 	const struct device *dev,
 	const struct adc_channel_cfg *cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_msp432p4xx_data *data = dev->data;
 	uint8_t ch = cfg->channel_id;
 
@@ -253,6 +257,8 @@ static int adc_msp432p4xx_read_async(const struct device *dev,
 				     const struct adc_sequence *seq,
 				     struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_msp432p4xx_data *data = dev->data;
 	int ret;
 
@@ -266,6 +272,8 @@ static int adc_msp432p4xx_read_async(const struct device *dev,
 static int adc_msp432p4xx_read(const struct device *dev,
 				const struct adc_sequence *seq)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_msp432p4xx_data *data = dev->data;
 	int ret;
 
@@ -277,6 +285,8 @@ static int adc_msp432p4xx_read(const struct device *dev,
 
 static int adc_msp432p4xx_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_msp432p4xx_data *data = dev->data;
 	const struct adc_msp432p4xx_cfg *cfg = dev->config;
 	ADC14_Type *adc = cfg->base;

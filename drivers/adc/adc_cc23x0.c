@@ -159,6 +159,8 @@ static void adc_context_update_buffer_pointer(struct adc_context *ctx, bool repe
 
 static void adc_cc23x0_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_cc23x0_data *data = dev->data;
 #ifndef CONFIG_ADC_CC23X0_DMA_DRIVEN
 	uint32_t adc_val;
@@ -341,6 +343,8 @@ static int adc_cc23x0_read_common(const struct device *dev,
 static int adc_cc23x0_read(const struct device *dev,
 			   const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	return adc_cc23x0_read_common(dev, sequence, false, NULL);
 }
 
@@ -349,6 +353,8 @@ static int adc_cc23x0_read_async(const struct device *dev,
 				 const struct adc_sequence *sequence,
 				 struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	return adc_cc23x0_read_common(dev, sequence, true, async);
 }
 #endif
@@ -425,6 +431,8 @@ static int adc_cc23x0_calc_clk_cfg(uint32_t acq_time_ns, uint8_t *clk_div, uint1
 static int adc_cc23x0_channel_setup(const struct device *dev,
 				    const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_cc23x0_data *data = dev->data;
 	const uint8_t ch = channel_cfg->channel_id;
 	uint32_t ref;
@@ -513,6 +521,8 @@ static int adc_cc23x0_channel_setup(const struct device *dev,
 
 static int adc_cc23x0_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_cc23x0_config *cfg = dev->config;
 	struct adc_cc23x0_data *data = dev->data;
 	int ret;

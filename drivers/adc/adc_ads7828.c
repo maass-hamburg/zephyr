@@ -88,6 +88,8 @@ static int ads7828_read_channel(const struct device *dev, uint8_t channel, uint1
 static int ads7828_channel_setup(const struct device *dev,
 				 const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads7828, ti_ads7830);
+
 	struct ads7828_data *data = dev->data;
 
 	if (channel_cfg->channel_id >= ADS7828_CHANNEL_COUNT) {
@@ -215,6 +217,8 @@ static int ads7828_perform_read(const struct device *dev)
 
 static int ads7828_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads7828, ti_ads7830);
+
 	struct ads7828_data *data = dev->data;
 	int err;
 
@@ -252,6 +256,8 @@ static DEVICE_API(adc, ads7828_api) = {
 
 static int ads7828_init(const struct device *dev)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads7828, ti_ads7830);
+
 	const struct ads7828_config *config = dev->config;
 	struct ads7828_data *data = dev->data;
 

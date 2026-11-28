@@ -107,6 +107,8 @@ static void adc_context_update_buffer_pointer(struct adc_context *ctx,
 
 static int adc_cc32xx_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_cc32xx_data *data = dev->data;
 	const struct adc_cc32xx_cfg *config = dev->config;
 
@@ -132,6 +134,8 @@ static int adc_cc32xx_init(const struct device *dev)
 static int adc_cc32xx_channel_setup(const struct device *dev,
 				    const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_cc32xx_cfg *config = dev->config;
 	const uint8_t ch = channel_cfg->channel_id;
 
@@ -215,6 +219,8 @@ static int cc32xx_read(const struct device *dev,
 static int adc_cc32xx_read(const struct device *dev,
 			   const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	return cc32xx_read(dev, sequence, false, NULL);
 }
 
@@ -223,6 +229,8 @@ static int adc_cc32xx_read_async(const struct device *dev,
 				 const struct adc_sequence *sequence,
 				 struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	return cc32xx_read(dev, sequence, true, async);
 }
 #endif

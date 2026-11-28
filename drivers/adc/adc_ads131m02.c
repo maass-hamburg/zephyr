@@ -321,6 +321,8 @@ static int ads131m02_setup(const struct device *dev,
 static int ads131m02_channel_setup(const struct device *dev,
 				   const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads131m02);
+
 	int ret;
 
 	if (channel_cfg->channel_id != 0 && channel_cfg->channel_id != 1) {
@@ -488,6 +490,8 @@ error:
 static int ads131m02_read(const struct device *dev,
 			  const struct adc_sequence *seq)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads131m02);
+
 	int ret;
 	struct ads131m02_data *data =  dev->data;
 
@@ -656,6 +660,8 @@ static DEVICE_API(adc, ads131m02_api) = {
 
 static int ads131m02_init(const struct device *dev)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads131m02);
+
 	int ret;
 	uint8_t buf[3] = {0};
 	const struct ads131m02_config *cfg = dev->config;

@@ -294,6 +294,8 @@ static int ti_adc_read(const struct device *dev, const struct adc_sequence *sequ
 
 static int ti_adc_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct ti_adc_cfg *cfg = DEV_CFG(dev);
 	struct ti_adc_data *data = DEV_DATA(dev);
 	struct ti_adc_regs *regs;
@@ -346,6 +348,8 @@ static int ti_adc_init(const struct device *dev)
 
 static void ti_adc_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct ti_adc_regs *regs = DEV_REGS(dev);
 	struct ti_adc_data *data = DEV_DATA(dev);
 	uint32_t status = regs->IRQ_STATUS;

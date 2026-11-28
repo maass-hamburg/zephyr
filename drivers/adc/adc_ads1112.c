@@ -185,6 +185,8 @@ static int ads1112_read_sample(const struct device *dev, uint16_t *buff)
 static int ads1112_channel_setup(const struct device *dev,
 				 const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct ads1112_data *data = dev->data;
 	uint8_t config = 0;
 	int dr = 0;
@@ -340,6 +342,8 @@ static int ads1112_adc_perform_read(const struct device *dev)
 
 static int ads1112_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int rc;
 	struct ads1112_data *data = dev->data;
 
@@ -356,6 +360,8 @@ static int ads1112_read(const struct device *dev, const struct adc_sequence *seq
 
 static int ads1112_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int rc = 0;
 	const struct ads1112_config *config = dev->config;
 	struct ads1112_data *data = dev->data;

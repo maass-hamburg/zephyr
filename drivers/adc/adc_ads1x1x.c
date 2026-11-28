@@ -432,6 +432,9 @@ static uint8_t ads1x1x_channel_count(const struct device *dev)
 static int ads1x1x_channel_setup(const struct device *dev,
 				 const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads1115, ti_ads1114, ti_ads1113, ti_ads1015, ti_ads1014,
+			     ti_ads1013);
+
 	const struct ads1x1x_config *ads_config = dev->config;
 	struct ads1x1x_data *data = dev->data;
 	struct ads1x1x_channel *channel;
@@ -702,6 +705,9 @@ static int ads1x1x_adc_start_read(const struct device *dev, const struct adc_seq
 static int ads1x1x_adc_read_async(const struct device *dev, const struct adc_sequence *sequence,
 				  struct k_poll_signal *async)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads1115, ti_ads1114, ti_ads1113, ti_ads1015, ti_ads1014,
+			     ti_ads1013);
+
 	int rc;
 	struct ads1x1x_data *data = dev->data;
 
@@ -755,6 +761,9 @@ static int ads1x1x_adc_perform_read(const struct device *dev)
 
 static int ads1x1x_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads1115, ti_ads1114, ti_ads1113, ti_ads1015, ti_ads1014,
+			     ti_ads1013);
+
 	return ads1x1x_adc_read_async(dev, sequence, NULL);
 }
 

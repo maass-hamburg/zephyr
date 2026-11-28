@@ -368,6 +368,8 @@ static int ads1118_setup(const struct device *dev, const struct adc_channel_cfg 
 static int ads1118_channel_setup(const struct device *dev,
 				 const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads1118);
+
 	if (channel_cfg->channel_id >= ADS1118_MAX_CHANNEL_COUNT) {
 		LOG_DBG("Unsupported Channel");
 		return -EINVAL;
@@ -516,6 +518,8 @@ static void ads1118_acquisition_thread(void *p1, void *p2, void *p3)
 static int ads1118_adc_read_async(const struct device *dev, const struct adc_sequence *sequence,
 				  struct k_poll_signal *async)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads1118);
+
 	int rc;
 	struct ads1118_data *data = dev->data;
 
@@ -528,6 +532,8 @@ static int ads1118_adc_read_async(const struct device *dev, const struct adc_seq
 
 static int ads1118_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads1118);
+
 	int rc;
 	struct ads1118_data *data = dev->data;
 
@@ -540,6 +546,8 @@ static int ads1118_read(const struct device *dev, const struct adc_sequence *seq
 #else
 static int ads1118_read(const struct device *dev, const struct adc_sequence *seq)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads1118);
+
 	int ret;
 	struct ads1118_data *data = dev->data;
 
@@ -558,6 +566,8 @@ static int ads1118_read(const struct device *dev, const struct adc_sequence *seq
 
 static int ads1118_init(const struct device *dev)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads1118);
+
 	const struct ads1118_config *cfg = dev->config;
 	struct ads1118_data *data = dev->data;
 

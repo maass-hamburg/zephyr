@@ -311,6 +311,8 @@ static int adc_mspm0_clkfreq_range(uint32_t sample_clk_hz, uint32_t *frange)
 
 static void adc_mspm0_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_mspm0_data *data = dev->data;
 	const struct adc_mspm0_cfg *config = dev->config;
 	struct adc_mspm0_regs *regs = config->regs;
@@ -442,6 +444,8 @@ static int adc_mspm0_validate_sampling_time(const struct adc_mspm0_cfg *config, 
 static int adc_mspm0_channel_setup(const struct device *dev,
 				   const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_mspm0_data *data = dev->data;
 	const struct adc_mspm0_cfg *config = dev->config;
 	struct adc_mspm0_regs *regs = config->regs;
@@ -700,6 +704,8 @@ static int adc_mspm0_read_internal(const struct device *dev, const struct adc_se
 
 static int adc_mspm0_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_mspm0_data *data = dev->data;
 	int ret;
 
@@ -714,6 +720,8 @@ static int adc_mspm0_read(const struct device *dev, const struct adc_sequence *s
 static int adc_mspm0_read_async(const struct device *dev, const struct adc_sequence *sequence,
 				struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_mspm0_data *data = dev->data;
 	int ret;
 

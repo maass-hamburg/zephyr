@@ -135,6 +135,8 @@ static void adc_context_update_buffer_pointer(struct adc_context *ctx,
 
 static int adc_cc13xx_cc26xx_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_cc13xx_cc26xx_data *data = dev->data;
 	const struct adc_cc13xx_cc26xx_cfg *config = dev->config;
 
@@ -154,6 +156,8 @@ static int adc_cc13xx_cc26xx_init(const struct device *dev)
 static int adc_cc13xx_cc26xx_channel_setup(const struct device *dev,
 				    const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_cc13xx_cc26xx_data *data = dev->data;
 	const uint8_t ch = channel_cfg->channel_id;
 	uint16_t sample_time_us = 0;
@@ -258,6 +262,8 @@ static int cc13xx_cc26xx_read(const struct device *dev,
 static int adc_cc13xx_cc26xx_read(const struct device *dev,
 			   const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	return cc13xx_cc26xx_read(dev, sequence, false, NULL);
 }
 
@@ -266,6 +272,8 @@ static int adc_cc13xx_cc26xx_read_async(const struct device *dev,
 				 const struct adc_sequence *sequence,
 				 struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	return cc13xx_cc26xx_read(dev, sequence, true, async);
 }
 #endif
@@ -277,6 +285,8 @@ static int adc_cc13xx_cc26xx_read_async(const struct device *dev,
  */
 static void adc_cc13xx_cc26xx_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_cc13xx_cc26xx_data *data = dev->data;
 	/* get the statuses of ADC_DONE and ADC_IRQ events in order to clear them both */
 	uint32_t ev_status = (

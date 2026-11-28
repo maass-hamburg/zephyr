@@ -129,6 +129,8 @@ static int ads868x_write_reg(const struct device *dev, uint8_t reg, uint8_t val)
 static int ads868x_channel_setup(const struct device *dev,
 				 const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads8684, ti_ads8688);
+
 	const struct ads868x_config *config = dev->config;
 	struct ads868x_data *data = dev->data;
 	uint8_t range;
@@ -233,6 +235,8 @@ static int ads868x_start_read(const struct device *dev, const struct adc_sequenc
 static int ads868x_read_async(const struct device *dev, const struct adc_sequence *sequence,
 			      struct k_poll_signal *async)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads8684, ti_ads8688);
+
 	struct ads868x_data *data = dev->data;
 	int ret;
 
@@ -245,6 +249,8 @@ static int ads868x_read_async(const struct device *dev, const struct adc_sequenc
 
 static int ads868x_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads8684, ti_ads8688);
+
 	return ads868x_read_async(dev, sequence, NULL);
 }
 

@@ -444,6 +444,8 @@ static uint32_t ads1x2s14_conversion_time_us(const struct device *dev, uint8_t s
 static int ads1x2s14_channel_setup(const struct device *dev,
 				   const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads112s14, ti_ads122s14);
+
 	const struct ads1x2s14_config *config = dev->config;
 	struct ads1x2s14_data *data = dev->data;
 	struct ads1x2s14_channel_config channel = {0};
@@ -777,6 +779,8 @@ static int ads1x2s14_start_read(const struct device *dev, const struct adc_seque
 
 static int ads1x2s14_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads112s14, ti_ads122s14);
+
 	struct ads1x2s14_data *data = dev->data;
 	int ret;
 
@@ -791,6 +795,8 @@ static int ads1x2s14_read(const struct device *dev, const struct adc_sequence *s
 static int ads1x2s14_read_async(const struct device *dev, const struct adc_sequence *sequence,
 				struct k_poll_signal *async)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads112s14, ti_ads122s14);
+
 	struct ads1x2s14_data *data = dev->data;
 	int ret;
 
@@ -816,6 +822,8 @@ static void ads1x2s14_acquisition_thread(void *p1, void *p2, void *p3)
 
 static int ads1x2s14_ref_get(const struct device *dev, enum adc_reference ref, uint16_t *vref_mv)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads112s14, ti_ads122s14);
+
 	const struct ads1x2s14_config *config = dev->config;
 
 	if (ref != ADC_REF_INTERNAL) {
@@ -873,6 +881,8 @@ static int ads1x2s14_idac_init(const struct device *dev)
 
 static int ads1x2s14_init(const struct device *dev)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads112s14, ti_ads122s14);
+
 	const struct ads1x2s14_config *config = dev->config;
 	struct ads1x2s14_data *data = dev->data;
 	uint8_t device_id;

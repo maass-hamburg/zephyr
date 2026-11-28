@@ -64,6 +64,10 @@ struct ads79xx_data {
 static int ads79xx_channel_setup(const struct device *dev,
 				 const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads7950, ti_ads7951, ti_ads7952, ti_ads7953, ti_ads7954,
+			     ti_ads7955, ti_ads7956, ti_ads7957, ti_ads7958, ti_ads7959, ti_ads7960,
+			     ti_ads7961);
+
 	const struct ads79xx_config *config = dev->config;
 
 	if (channel_cfg->gain != ADC_GAIN_1) {
@@ -308,6 +312,10 @@ static int ads79xx_start_read(const struct device *dev, const struct adc_sequenc
 static int ads79xx_read_async(const struct device *dev, const struct adc_sequence *sequence,
 			      struct k_poll_signal *async)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads7950, ti_ads7951, ti_ads7952, ti_ads7953, ti_ads7954,
+			     ti_ads7955, ti_ads7956, ti_ads7957, ti_ads7958, ti_ads7959, ti_ads7960,
+			     ti_ads7961);
+
 	struct ads79xx_data *data = dev->data;
 	int ret;
 
@@ -320,6 +328,10 @@ static int ads79xx_read_async(const struct device *dev, const struct adc_sequenc
 
 static int ads79xx_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads7950, ti_ads7951, ti_ads7952, ti_ads7953, ti_ads7954,
+			     ti_ads7955, ti_ads7956, ti_ads7957, ti_ads7958, ti_ads7959, ti_ads7960,
+			     ti_ads7961);
+
 	return ads79xx_read_async(dev, sequence, NULL);
 }
 

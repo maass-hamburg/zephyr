@@ -53,6 +53,8 @@ struct adc124s021_data {
 static int adc124s021_channel_setup(const struct device *dev,
 				    const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc124s021_data *data = dev->data;
 
 	if (channel_cfg->gain != ADC_GAIN_1) {
@@ -167,6 +169,8 @@ static int adc124s021_read_async(const struct device *dev,
 				 const struct adc_sequence *sequence,
 				 struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc124s021_data *data = dev->data;
 	int err;
 
@@ -180,6 +184,8 @@ static int adc124s021_read_async(const struct device *dev,
 static int adc124s021_read(const struct device *dev,
 			   const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	return adc124s021_read_async(dev, sequence, NULL);
 }
 
@@ -300,6 +306,8 @@ static void adc124s021_acquisition_thread(void *p1, void *p2, void *p3)
 
 static int adc124s021_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc124s021_config *config = dev->config;
 	struct adc124s021_data *data = dev->data;
 	k_tid_t tid;

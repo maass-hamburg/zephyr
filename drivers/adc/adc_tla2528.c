@@ -166,6 +166,8 @@ static int tla2528_start_read(const struct device *dev, const struct adc_sequenc
 static int tla2528_channel_setup(const struct device *dev,
 				 const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_tla2528_config *cfg = dev->config;
 
 	if (channel_cfg->reference != ADC_REF_EXTERNAL0) {
@@ -196,6 +198,8 @@ static int tla2528_channel_setup(const struct device *dev,
 
 static int tla2528_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int ret;
 	struct adc_tla2528_data *data = dev->data;
 
@@ -210,6 +214,8 @@ static int tla2528_read(const struct device *dev, const struct adc_sequence *seq
 
 static int tla2528_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_tla2528_config *cfg = dev->config;
 	struct adc_tla2528_data *data = dev->data;
 

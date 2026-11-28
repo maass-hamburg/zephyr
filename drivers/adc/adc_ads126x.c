@@ -633,6 +633,8 @@ static void adc_context_update_buffer_pointer(struct adc_context *ctx, bool repe
 
 static int ads126x_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads1262, ti_ads1263);
+
 	struct ads126x_data *data = dev->data;
 
 	if (sequence->options != NULL) {
@@ -728,6 +730,8 @@ static void ads126x_data_ready_handler(const struct device *dev, struct gpio_cal
 static int ads126x_channel_setup(const struct device *dev,
 				 const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads1262, ti_ads1263);
+
 	struct ads126x_data *data = dev->data;
 	int ret, gain_value;
 
@@ -759,6 +763,8 @@ static int ads126x_channel_setup(const struct device *dev,
 
 static int ads126x_init(const struct device *dev)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_ads1262, ti_ads1263);
+
 	const struct ads126x_config *config = dev->config;
 	struct ads126x_data *data = dev->data;
 	int ret;

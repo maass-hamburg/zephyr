@@ -138,6 +138,8 @@ static int tla202x_write_register(const struct device *dev, uint8_t reg, uint16_
 
 static int tla202x_channel_setup(const struct device *dev, const struct adc_channel_cfg *cfg)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_tla2021, ti_tla2022, ti_tla2024);
+
 	const struct tla202x_config *config = dev->config;
 	struct tla202x_data *data = dev->data;
 
@@ -277,6 +279,8 @@ static int tla202x_start_read(const struct device *dev, const struct adc_sequenc
 static int tla202x_read_async(const struct device *dev, const struct adc_sequence *seq,
 			      struct k_poll_signal *async)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_tla2021, ti_tla2022, ti_tla2024);
+
 	int ret;
 
 	struct tla202x_data *data = dev->data;
@@ -290,6 +294,8 @@ static int tla202x_read_async(const struct device *dev, const struct adc_sequenc
 
 static int tla202x_read(const struct device *dev, const struct adc_sequence *seq)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_tla2021, ti_tla2022, ti_tla2024);
+
 	return tla202x_read_async(dev, seq, NULL);
 }
 
@@ -391,6 +397,8 @@ static void tla202x_acq_thread_fn(void *p1, void *p2, void *p3)
 
 static int tla202x_init(const struct device *dev)
 {
+	DEVICE_DT_ASSUME_ANY(dev, ti_tla2021, ti_tla2022, ti_tla2024);
+
 	int ret;
 
 	const struct tla202x_config *config = dev->config;
