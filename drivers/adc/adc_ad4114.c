@@ -345,11 +345,15 @@ static int adc_ad4114_read_async(const struct device *dev, const struct adc_sequ
 
 static int adc_ad4114_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	return adc_ad4114_read_async(dev, sequence, NULL);
 }
 
 static int adc_ad4114_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int err;
 	const struct adc_ad4114_config *config = dev->config;
 	struct adc_ad4114_data *data = dev->data;

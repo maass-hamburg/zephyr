@@ -553,6 +553,8 @@ static int adc_ad4130_connect_analog_input(const struct device *dev, uint8_t cha
 
 static int adc_ad4130_channel_setup(const struct device *dev, const struct adc_channel_cfg *cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_ad4130_data *data = dev->data;
 	struct ad4130_channel_config new_cfg;
 	int similar_channel_index;
@@ -950,6 +952,8 @@ static int adc_ad4130_start_read(const struct device *dev, const struct adc_sequ
 static int adc_ad4130_read_async(const struct device *dev, const struct adc_sequence *sequence,
 				 struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int status;
 	struct adc_ad4130_data *data = dev->data;
 
@@ -962,6 +966,8 @@ static int adc_ad4130_read_async(const struct device *dev, const struct adc_sequ
 
 static int adc_ad4130_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int status;
 	struct adc_ad4130_data *data = dev->data;
 
@@ -975,6 +981,8 @@ static int adc_ad4130_read(const struct device *dev, const struct adc_sequence *
 #else
 static int adc_ad4130_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int status;
 	struct adc_ad4130_data *data = dev->data;
 
@@ -1008,6 +1016,8 @@ static void adc_ad4130_acquisition_thread(void *p1, void *p2, void *p3)
 
 static int ad4130_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct ad4130_config *config = dev->config;
 	struct adc_ad4130_data *data = dev->data;
 	int ret;

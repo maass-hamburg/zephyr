@@ -882,6 +882,8 @@ static int adc_ad7124_enable_current_sources(const struct device *dev,
 
 static int adc_ad7124_channel_setup(const struct device *dev, const struct adc_channel_cfg *cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_ad7124_data *data = dev->data;
 	struct ad7124_current_source_config cs_config[2] = {0};
 	struct ad7124_channel_config new_cfg = {0};
@@ -1393,6 +1395,8 @@ static int adc_ad7124_start_read(const struct device *dev, const struct adc_sequ
 static int adc_ad7124_read_async(const struct device *dev, const struct adc_sequence *sequence,
 				 struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int status;
 	struct adc_ad7124_data *data = dev->data;
 
@@ -1405,6 +1409,8 @@ static int adc_ad7124_read_async(const struct device *dev, const struct adc_sequ
 
 static int adc_ad7124_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int status;
 	struct adc_ad7124_data *data = dev->data;
 
@@ -1418,6 +1424,8 @@ static int adc_ad7124_read(const struct device *dev, const struct adc_sequence *
 #else
 static int adc_ad7124_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	int status;
 	struct adc_ad7124_data *data = dev->data;
 
@@ -1451,6 +1459,8 @@ static void adc_ad7124_acquisition_thread(void *p1, void *p2, void *p3)
 
 static int adc_ad7124_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_ad7124_config *config = dev->config;
 	struct adc_ad7124_data *data = dev->data;
 	int ret;

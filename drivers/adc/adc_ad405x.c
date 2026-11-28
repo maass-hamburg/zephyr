@@ -546,6 +546,8 @@ int ad405x_init_interrupt(const struct device *dev)
 static int ad405x_channel_setup(const struct device *dev,
 				const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_ASSUME_ANY(dev, adi_ad4052_adc, adi_ad4050_adc);
+
 	const struct adc_ad405x_config *cfg = dev->config;
 	if (channel_cfg->channel_id != 0) {
 		LOG_ERR("invalid channel id %d", channel_cfg->channel_id);
@@ -889,6 +891,8 @@ static int adc_ad405x_start_read(const struct device *dev, const struct adc_sequ
 static int adc_ad405x_read_async(const struct device *dev, const struct adc_sequence *sequence,
 				struct k_poll_signal *async)
 {
+	DEVICE_DT_ASSUME_ANY(dev, adi_ad4052_adc, adi_ad4050_adc);
+
 	struct adc_ad405x_data *data = dev->data;
 	int ret;
 
@@ -901,6 +905,8 @@ static int adc_ad405x_read_async(const struct device *dev, const struct adc_sequ
 
 static int ad405x_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_ASSUME_ANY(dev, adi_ad4052_adc, adi_ad4050_adc);
+
 	return adc_ad405x_read_async(dev, sequence, NULL);
 }
 
@@ -1031,6 +1037,8 @@ static int adc_ad405x_init(const struct device *dev)
 #ifdef CONFIG_AD405X_STREAM
 void ad405x_submit_stream(const struct device *dev, struct rtio_iodev_sqe *iodev_sqe)
 {
+	DEVICE_DT_ASSUME_ANY(dev, adi_ad4052_adc, adi_ad4050_adc);
+
 	struct adc_ad405x_data *data = (struct adc_ad405x_data *)dev->data;
 	const struct adc_ad405x_config *cfg_405 = (const struct adc_ad405x_config *)dev->config;
 

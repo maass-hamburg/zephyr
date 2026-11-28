@@ -408,6 +408,8 @@ static int ade7913_start_read(const struct device *dev, const struct adc_sequenc
 static int ade7913_read_async(const struct device *dev, const struct adc_sequence *sequence,
 			      struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct ade7913_data *data = dev->data;
 	int ret;
 
@@ -420,6 +422,8 @@ static int ade7913_read_async(const struct device *dev, const struct adc_sequenc
 
 static int ade7913_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	return ade7913_read_async(dev, sequence, NULL);
 }
 
@@ -474,6 +478,8 @@ static int ade7913_set_clkout_en(const struct device *dev, bool clkout_en)
 
 static int ade7913_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct ade7913_config *config = dev->config;
 	struct ade7913_data *data = dev->data;
 	int ret;

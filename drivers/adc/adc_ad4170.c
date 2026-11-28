@@ -795,6 +795,9 @@ static int adc_ad4170_set_polarity(const struct device *dev, bool enable)
 
 static int adc_ad4170_channel_setup(const struct device *dev, const struct adc_channel_cfg *cfg)
 {
+	DEVICE_DT_ASSUME_ANY(dev, adi_ad4170_adc, adi_ad4190_adc, adi_ad4195_adc, adi_ad4190_8_adc,
+			     adi_ad4195_8_adc);
+
 	struct adc_ad4170_data *data = dev->data;
 	struct ad4170_channel_config new_cfg;
 	int similar_channel_index;
@@ -1055,6 +1058,9 @@ static int adc_ad4170_start_read(const struct device *dev, const struct adc_sequ
 static int adc_ad4170_read_async(const struct device *dev, const struct adc_sequence *sequence,
 				 struct k_poll_signal *async)
 {
+	DEVICE_DT_ASSUME_ANY(dev, adi_ad4170_adc, adi_ad4190_adc, adi_ad4195_adc, adi_ad4190_8_adc,
+			     adi_ad4195_8_adc);
+
 	int status;
 	struct adc_ad4170_data *data = dev->data;
 
@@ -1067,6 +1073,9 @@ static int adc_ad4170_read_async(const struct device *dev, const struct adc_sequ
 
 static int adc_ad4170_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_ASSUME_ANY(dev, adi_ad4170_adc, adi_ad4190_adc, adi_ad4195_adc, adi_ad4190_8_adc,
+			     adi_ad4195_8_adc);
+
 	int status;
 	struct adc_ad4170_data *data = dev->data;
 
@@ -1080,6 +1089,9 @@ static int adc_ad4170_read(const struct device *dev, const struct adc_sequence *
 #else
 static int adc_ad4170_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_ASSUME_ANY(dev, adi_ad4170_adc, adi_ad4190_adc, adi_ad4195_adc, adi_ad4190_8_adc,
+			     adi_ad4195_8_adc);
+
 	struct adc_ad4170_data *data = dev->data;
 	int status;
 

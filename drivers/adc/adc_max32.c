@@ -197,6 +197,8 @@ static int start_read(const struct device *dev, const struct adc_sequence *seq)
 
 static int adc_max32_read(const struct device *dev, const struct adc_sequence *seq)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct max32_adc_data *data = dev->data;
 	int ret;
 
@@ -247,6 +249,8 @@ static int start_read_stream(const struct device *dev, const struct adc_sequence
 
 void adc_max32_submit_stream(const struct device *dev, struct rtio_iodev_sqe *iodev_sqe)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct max32_adc_data *data = (struct max32_adc_data *)dev->data;
 	const struct adc_read_config *read_cfg = iodev_sqe->sqe.iodev->data;
 	int rc;
@@ -364,6 +368,8 @@ static int adc_max32_decoder_decode(const uint8_t *buffer, uint32_t channel, uin
 static int adc_max32_read_async(const struct device *dev, const struct adc_sequence *seq,
 				struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct max32_adc_data *data = dev->data;
 	int ret;
 
@@ -377,6 +383,8 @@ static int adc_max32_read_async(const struct device *dev, const struct adc_seque
 
 static int adc_max32_channel_setup(const struct device *dev, const struct adc_channel_cfg *cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct max32_adc_config *conf = dev->config;
 	struct max32_adc_data *data = dev->data;
 	wrap_mxc_adc_scale_t wrap_mxc_scale;
@@ -451,6 +459,8 @@ static int adc_max32_channel_setup(const struct device *dev, const struct adc_ch
 
 static int adc_max32_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct max32_adc_config *config = dev->config;
 	struct max32_adc_data *data = dev->data;
 	uint32_t ret;
@@ -489,6 +499,8 @@ static int adc_max32_init(const struct device *dev)
 #ifdef CONFIG_ADC_MAX32_STREAM
 static void adc_max32_rtio_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct max32_adc_data *const data = dev->data;
 	uint32_t flags = MXC_ADC_GetFlags();
 	uint32_t int_req = BIT(3);
@@ -555,6 +567,8 @@ int adc_max32_get_decoder(const struct device *dev, const struct adc_decoder_api
 #else
 static void adc_max32_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct max32_adc_data *const data = dev->data;
 	uint32_t flags = MXC_ADC_GetFlags();
 
