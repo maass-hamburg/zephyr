@@ -133,6 +133,8 @@ static int adc_m5pm1_sample(const struct device *dev, uint8_t channel, uint16_t 
 static int adc_m5pm1_channel_setup(const struct device *dev,
 				   const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_m5pm1_config *config = dev->config;
 
 	if (channel_cfg->channel_id > ADC_M5PM1_CHANNEL_MAX) {
@@ -169,6 +171,8 @@ static int adc_m5pm1_channel_setup(const struct device *dev,
 
 static int adc_m5pm1_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	uint16_t *buffer = sequence->buffer;
 	uint32_t channels = sequence->channels;
 	uint8_t channel;
@@ -216,6 +220,8 @@ static DEVICE_API(adc, adc_m5pm1_api) = {
 
 static int adc_m5pm1_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_m5pm1_config *config = dev->config;
 	struct adc_m5pm1_data *data = dev->data;
 
