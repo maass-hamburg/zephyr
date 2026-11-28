@@ -117,6 +117,8 @@ static int adc_ch32v00x_read(const struct device *dev, const struct adc_sequence
 
 static int adc_ch32v00x_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_ch32v00x_config *config = dev->config;
 	ADC_TypeDef *regs = config->regs;
 	int err;
