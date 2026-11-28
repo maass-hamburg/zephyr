@@ -104,6 +104,8 @@ struct adc_it8xxx2_cfg {
 static int adc_it8xxx2_channel_setup(const struct device *dev,
 				     const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_it8xxx2_data *data = dev->data;
 	uint8_t channel_id = channel_cfg->channel_id;
 
@@ -378,6 +380,8 @@ static void adc_context_start_sampling(struct adc_context *ctx)
 static int adc_it8xxx2_read(const struct device *dev,
 			    const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_it8xxx2_data *data = dev->data;
 	int err;
 
@@ -393,6 +397,8 @@ static int adc_it8xxx2_read_async(const struct device *dev,
 				  const struct adc_sequence *sequence,
 				  struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_it8xxx2_data *data = dev->data;
 	int err;
 
@@ -417,6 +423,8 @@ static void adc_context_update_buffer_pointer(struct adc_context *ctx,
 
 static void adc_it8xxx2_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_it8xxx2_data *data = dev->data;
 
 	LOG_DBG("ADC ISR triggered.");
@@ -457,6 +465,8 @@ static void adc_accuracy_initialization(void)
 
 static int adc_it8xxx2_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_it8xxx2_cfg *config = dev->config;
 	struct adc_it8xxx2_data *data = dev->data;
 	struct adc_it8xxx2_regs *const adc_regs = ADC_IT8XXX2_REG_BASE;
