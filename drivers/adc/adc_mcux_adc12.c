@@ -211,6 +211,8 @@ static void adc_context_update_buffer_pointer(struct adc_context *ctx,
 
 static void mcux_adc12_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct mcux_adc12_config *config = dev->config;
 	struct mcux_adc12_data *data = dev->data;
 	ADC_Type *base = config->base;
@@ -233,6 +235,8 @@ static void mcux_adc12_isr(const struct device *dev)
 
 static int mcux_adc12_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct mcux_adc12_config *config = dev->config;
 	struct mcux_adc12_data *data = dev->data;
 	ADC_Type *base = config->base;

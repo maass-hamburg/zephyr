@@ -75,6 +75,8 @@ struct nxp_sar_adc_data {
 #if IS_ENABLED(CONFIG_ADC_NXP_SAR_ADC_INTERRUPT)
 static void nxp_sar_adc_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	ADC_Type *base = ((const struct nxp_sar_adc_config *)dev->config)->base;
 	struct nxp_sar_adc_data *data = dev->data;
 	uint32_t status = base->ISR;
@@ -354,6 +356,8 @@ static void adc_context_update_buffer_pointer(struct adc_context *ctx, bool repe
 static int nxp_sar_adc_read_async(const struct device *dev, const struct adc_sequence *sequence,
 				  struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct nxp_sar_adc_data *data = dev->data;
 
 	if ((sequence->channels == 0U) || (sequence->buffer == NULL)) {
@@ -420,6 +424,8 @@ static int nxp_sar_adc_read_async(const struct device *dev, const struct adc_seq
 
 static int nxp_sar_adc_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	return nxp_sar_adc_read_async(dev, sequence, NULL);
 }
 
@@ -429,6 +435,8 @@ static int nxp_sar_adc_read(const struct device *dev, const struct adc_sequence 
 static int nxp_sar_adc_channel_setup(const struct device *dev,
 				     const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct nxp_sar_adc_config *config = dev->config;
 	struct nxp_sar_adc_data *data = dev->data;
 	uint8_t hw_ch = channel_cfg->input_positive;
@@ -461,6 +469,8 @@ static int nxp_sar_adc_channel_setup(const struct device *dev,
 
 static int nxp_sar_adc_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct nxp_sar_adc_config *config = dev->config;
 	struct nxp_sar_adc_data *data = dev->data;
 	ADC_Type *base = config->base;

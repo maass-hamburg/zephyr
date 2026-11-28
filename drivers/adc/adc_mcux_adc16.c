@@ -135,6 +135,8 @@ static int mcux_adc16_acquisition_time_setup(const struct device *dev, uint16_t 
 static int mcux_adc16_channel_setup(const struct device *dev,
 				    const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct mcux_adc16_config *config = dev->config;
 	uint8_t channel_id = channel_cfg->channel_id;
 	int ret;
@@ -282,6 +284,8 @@ static int start_read(const struct device *dev,
 static int mcux_adc16_read(const struct device *dev,
 			   const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct mcux_adc16_data *data = dev->data;
 	int error;
 
@@ -297,6 +301,8 @@ static int mcux_adc16_read_async(const struct device *dev,
 				 const struct adc_sequence *sequence,
 				 struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct mcux_adc16_data *data = dev->data;
 	int error;
 
@@ -372,6 +378,8 @@ static void adc_context_update_buffer_pointer(struct adc_context *ctx,
 #ifndef CONFIG_ADC_MCUX_ADC16_ENABLE_EDMA
 static void mcux_adc16_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct mcux_adc16_config *config = dev->config;
 	struct mcux_adc16_data *data = dev->data;
 	ADC_Type *base = config->base;
@@ -395,6 +403,8 @@ static void mcux_adc16_isr(const struct device *dev)
 
 static int mcux_adc16_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct mcux_adc16_config *config = dev->config;
 	struct mcux_adc16_data *data = dev->data;
 	ADC_Type *base = config->base;

@@ -53,6 +53,8 @@ struct adc_nxp_s32_data {
 
 static int adc_nxp_s32_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_nxp_s32_config *config = dev->config;
 	struct adc_nxp_s32_data *data = dev->data;
 	Adc_Sar_Ip_StatusType status;
@@ -337,6 +339,8 @@ static int adc_nxp_s32_read(const struct device *dev,
 
 static void adc_nxp_s32_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_nxp_s32_config *config = dev->config;
 
 	Adc_Sar_Ip_IRQHandler(config->instance);

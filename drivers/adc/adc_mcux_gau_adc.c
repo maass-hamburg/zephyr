@@ -45,6 +45,8 @@ struct mcux_gau_adc_data {
 static int mcux_gau_adc_channel_setup(const struct device *dev,
 				      const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct mcux_gau_adc_config *config = dev->config;
 	struct mcux_gau_adc_data *data = dev->data;
 	ADC_Type *base = config->base;
@@ -154,6 +156,8 @@ static void mcux_gau_adc_read_samples(struct k_work *work)
 
 static void mcux_gau_adc_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct mcux_gau_adc_config *config = dev->config;
 	struct mcux_gau_adc_data *data = dev->data;
 	ADC_Type *base = config->base;
@@ -281,6 +285,8 @@ static int mcux_gau_adc_do_read(const struct device *dev,
 static int mcux_gau_adc_read(const struct device *dev,
 			   const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct mcux_gau_adc_data *data = dev->data;
 	int error;
 
@@ -295,6 +301,8 @@ static int mcux_gau_adc_read_async(const struct device *dev,
 				   const struct adc_sequence *sequence,
 				   struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct mcux_gau_adc_data *data = dev->data;
 	int error;
 
@@ -308,6 +316,8 @@ static int mcux_gau_adc_read_async(const struct device *dev,
 
 static int mcux_gau_adc_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct mcux_gau_adc_config *config = dev->config;
 	struct mcux_gau_adc_data *data = dev->data;
 	ADC_Type *base = config->base;

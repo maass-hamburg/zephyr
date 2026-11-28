@@ -84,6 +84,8 @@ static inline volatile uint32_t *lpadc_cmdh(LPADC_Type *base, uint8_t command)
 static int adc_aon_lpadc_channel_setup(const struct device *dev,
 				       const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_aon_lpadc_data *data = dev->data;
 
 	if (channel_cfg->channel_id >= data->max_channels) {
@@ -224,6 +226,8 @@ static int adc_aon_lpadc_start_read(const struct device *dev, const struct adc_s
 static int adc_aon_lpadc_read_async(const struct device *dev, const struct adc_sequence *sequence,
 				    struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct adc_aon_lpadc_data *data = dev->data;
 	int error;
 
@@ -236,11 +240,15 @@ static int adc_aon_lpadc_read_async(const struct device *dev, const struct adc_s
 
 static int adc_aon_lpadc_read(const struct device *dev, const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	return adc_aon_lpadc_read_async(dev, sequence, NULL);
 }
 
 static void adc_aon_lpadc_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_aon_lpadc_config *config = dev->config;
 	struct adc_aon_lpadc_data *data = dev->data;
 	LPADC_Type *base = config->base;
@@ -291,6 +299,8 @@ static void adc_context_update_buffer_pointer(struct adc_context *ctx, bool repe
 
 static int adc_aon_lpadc_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct adc_aon_lpadc_config *config = dev->config;
 	struct adc_aon_lpadc_data *data = dev->data;
 	LPADC_Type *base = config->base;

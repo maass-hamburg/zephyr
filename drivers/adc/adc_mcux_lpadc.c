@@ -260,6 +260,8 @@ static int mcux_lpadc_bandgap_set(const struct device *dev, bool needed)
 static int mcux_lpadc_channel_setup(const struct device *dev,
 				const struct adc_channel_cfg *channel_cfg)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct mcux_lpadc_config *config = dev->config;
 	const struct device *regulator = config->ref_supplies;
 	int32_t vref_uv = config->ref_supply_val * 1000;
@@ -653,6 +655,8 @@ static int mcux_lpadc_read_async(const struct device *dev,
 			const struct adc_sequence *sequence,
 			struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct mcux_lpadc_data *data = dev->data;
 	enum pm_device_state state;
 	int error;
@@ -701,6 +705,8 @@ static int mcux_lpadc_read_async(const struct device *dev,
 static int mcux_lpadc_read(const struct device *dev,
 		   const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	return mcux_lpadc_read_async(dev, sequence, NULL);
 }
 
@@ -940,6 +946,8 @@ static void adc_context_update_buffer_pointer(struct adc_context *ctx,
 
 static void mcux_lpadc_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct mcux_lpadc_config *config = dev->config;
 	struct mcux_lpadc_data *data = dev->data;
 	ADC_Type *base = config->base;
@@ -1223,6 +1231,8 @@ static int mcux_lpadc_pm_callback(const struct device *dev, enum pm_device_actio
 
 static int mcux_lpadc_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct mcux_lpadc_config *config = dev->config;
 	struct mcux_lpadc_data *data = dev->data;
 

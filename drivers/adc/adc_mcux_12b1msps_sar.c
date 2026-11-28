@@ -138,6 +138,8 @@ static int mcux_12b1msps_sar_adc_read_async(const struct device *dev,
 				  const struct adc_sequence *sequence,
 				  struct k_poll_signal *async)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct mcux_12b1msps_sar_adc_data *data = dev->data;
 	int error;
 
@@ -151,6 +153,8 @@ static int mcux_12b1msps_sar_adc_read_async(const struct device *dev,
 static int mcux_12b1msps_sar_adc_read(const struct device *dev,
 			    const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	return mcux_12b1msps_sar_adc_read_async(dev, sequence, NULL);
 }
 
@@ -194,6 +198,8 @@ static void adc_context_update_buffer_pointer(struct adc_context *ctx,
 
 static void mcux_12b1msps_sar_adc_isr(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct mcux_12b1msps_sar_adc_config *config = dev->config;
 	struct mcux_12b1msps_sar_adc_data *data = dev->data;
 	ADC_Type *base = config->base;
@@ -216,6 +222,8 @@ static void mcux_12b1msps_sar_adc_isr(const struct device *dev)
 
 static int mcux_12b1msps_sar_adc_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct mcux_12b1msps_sar_adc_config *config = dev->config;
 	struct mcux_12b1msps_sar_adc_data *data = dev->data;
 	ADC_Type *base = config->base;

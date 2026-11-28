@@ -123,6 +123,8 @@ static int start_read(const struct device *dev, const struct adc_sequence *seque
 static int vf610_adc_read(const struct device *dev,
 			   const struct adc_sequence *sequence)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	struct vf610_adc_data *data = dev->data;
 	int error;
 
@@ -209,6 +211,8 @@ static void vf610_adc_isr(void *arg)
 
 static int vf610_adc_init(const struct device *dev)
 {
+	DEVICE_DT_INST_ASSUME_ANY(dev);
+
 	const struct vf610_adc_config *config = dev->config;
 	struct vf610_adc_data *data = dev->data;
 	ADC_Type *base = config->base;
