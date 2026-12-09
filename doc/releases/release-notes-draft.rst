@@ -128,6 +128,12 @@ Libraries / Subsystems
 
 * Libc
 
+  * Added :kconfig:option:`CONFIG_COMMON_LIBC_STDATOMIC`, a lock-based
+    implementation of the functions the compiler calls for C11
+    ``<stdatomic.h>`` objects it can not operate on with instructions of the
+    target, for example on CPUs without atomic instructions or for 64-bit
+    objects on 32-bit CPUs. Such code previously failed to link.
+
   * ``zephyr_write_stdout()`` no longer converts LF to CRLF. Backends that
     convert on their own, such as the UART and EFI consoles, now receive a
     single LF and emit one CRLF. With Newlib, ARCMWDT and the Picolibc POSIX
