@@ -1,0 +1,12 @@
+common:
+  tags:
+    - clib
+    - c11
+  # The host toolchain needs libatomic for the objects that are not lock-free
+  arch_exclude:
+    - posix
+  integration_platforms:
+    - qemu_cortex_m0
+    - qemu_cortex_m3
+tests:
+  libraries.libc.c11_stdatomic: {}
