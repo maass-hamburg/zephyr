@@ -81,6 +81,30 @@ Each C standard library has its own set of requirements and configurations for
 selecting the formatted output modes and capabilities. Refer to each C standard
 library documentation for more details.
 
+.. _c_library_atomics:
+
+Atomic Operations
+*****************
+
+The C11 atomic types and operations of ``<stdatomic.h>`` can be used in
+addition to the :ref:`Zephyr atomic services <atomic_v2>`. The header is
+provided by the compiler toolchain, which expands the operations inline when
+the target has suitable instructions.
+
+For all other atomic objects, like every atomic object on a CPU without atomic
+instructions, 64-bit objects on most 32-bit CPUs and structures, the compiler
+calls library functions. Zephyr implements them with
+:kconfig:option:`CONFIG_COMMON_LIBC_STDATOMIC`, which is enabled by default.
+These functions:
+
+* lock a spinlock for the duration of the operation, so they are atomic with
+  respect to threads, interrupt service routines and other CPUs, but not with
+  respect to interrupts a spinlock does not mask, like zero-latency interrupts.
+
+* can not be called by user mode threads. Doing so is a fatal error.
+
+``atomic_is_lock_free()`` tells if an object is handled this way.
+
 .. _c_library_dynamic_mem:
 
 Dynamic Memory Management

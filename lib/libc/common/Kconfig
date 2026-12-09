@@ -114,6 +114,21 @@ config COMMON_LIBC_THRD
 	help
 	  Common implementation of C11 <threads.h> API.
 
+config COMMON_LIBC_STDATOMIC
+	bool "C11 <stdatomic.h> fallback for objects without native atomics"
+	depends on !ARCH_POSIX
+	default y
+	help
+	  Common implementation of the library functions the compiler calls
+	  for atomic objects it can not operate on with instructions of the
+	  target, like every atomic object on a CPU without atomic
+	  instructions, 64-bit objects on most 32-bit CPUs and structures.
+	  This covers the C11 <stdatomic.h> API, C++ std::atomic and the
+	  __atomic compiler builtins, which would otherwise need libatomic.
+
+	  The functions lock a spinlock and so can not be used by user mode
+	  threads. Functions that are not called are discarded by the linker.
+
 config COMMON_LIBC_REMOVE
 	bool "Common C library remove"
 	default y if FILE_SYSTEM
